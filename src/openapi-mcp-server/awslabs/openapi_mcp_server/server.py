@@ -765,9 +765,10 @@ def main():
         logger.error(f'Traceback: {traceback.format_exc()}')
         sys.exit(1)
 
-    # Run server with stdio transport only
-    logger.info('Running server with stdio transport')
-    mcp_server.run()
+    if config.transport == "stdio":
+        mcp_server.run("stdio")
+    else:
+        mcp_server.run("streamable-http", host=config.host, port=config.port, stateless_http=True)
 
 
 if __name__ == '__main__':
